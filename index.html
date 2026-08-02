@@ -514,7 +514,7 @@ const DISTRICTS = ["Blantyre","Lilongwe","Mzimba","Zomba","Kasungu","Mangochi","
 "Rumphi","Nkhotakota","Dedza","Ntcheu","Machinga","Balaka","Mulanje","Thyolo","Chiradzulu","Phalombe",
 "Neno","Mwanza","Chikwawa","Nsanje","Dowa","Ntchisi","Mchinji","Nkhata Bay","Likoma","Chitipa"];
 
-const KEYS = { teams:"vm-teams", fixtures:"vm-fixtures", chat:"vm-chat", gallery:"vm-gallery", donations:"vm-donations" };
+const KEYS = { teams:"teams", fixtures:"fixtures", chat:"chat", gallery:"gallery", donations:"donations" };
 
 let STATE = { teams:[], fixtures:[], chat:[], gallery:[], donations:[] };
 let currentMethod = "airtel";
@@ -531,20 +531,43 @@ function showToast(msg){
   showToast._t = setTimeout(()=>t.classList.remove('show'), 2600);
 }
 
-/* ---------- localStorage helpers (now fully working) ---------- */
-function storageGet(key){
+/* ---------- API helpers ---------- */
+const API_BASE = window.API_BASE ||
+  (location.protocol === 'file:' || location.hostname.endsWith('github.io') || location.hostname.endsWith('is-a.dev')
+    ? 'https://volleyball-malawi.onrender.com' : '');
+async function apiGet(col){
   try {
-    const val = localStorage.getItem(key);
-    return val ? JSON.parse(val) : null;
+    const res = await fetch(`${API_BASE}/api/${col}`);
+    return res.ok ? await res.json() : null;
   } catch(e){ return null; }
 }
-function storageSet(key, value){
+async function apiAdd(col, item){
   try {
-    localStorage.setItem(key, JSON.stringify(value));
+    const res = await fetch(`${API_BASE}/api/${col}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(item)
+    });
+    if(!res.ok) throw new Error(res.status);
     return true;
   } catch(e) {
-    console.error('storage set failed', key, e);
-    showToast('Could not save — try again.');
+    console.error('api save failed', col, e);
+    showToast('Could not save — check your connection.');
+    return false;
+  }
+}
+async function apiUpdate(col, id, patch){
+  try {
+    const res = await fetch(`${API_BASE}/api/${col}/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(patch)
+    });
+    if(!res.ok) throw new Error(res.status);
+    return true;
+  } catch(e) {
+    console.error('api update failed', col, e);
+    showToast('Could not save — check your connection.');
     return false;
   }
 }
@@ -684,7 +707,7 @@ document.getElementById('teamForm').addEventListener('submit', async (e)=>{
     created: Date.now()
   };
   STATE.teams.push(team);
-  const ok = storageSet(KEYS.teams, STATE.teams);
+  const ok = await apiAdd(KEYS.teams, team);
   if(ok){
     showToast(`${team.name} is registered!`);
     e.target.reset();
@@ -747,7 +770,7 @@ document.getElementById('fixtureForm').addEventListener('submit', async (e)=>{
     created: Date.now()
   };
   STATE.fixtures.push(fixture);
-  const ok = storageSet(KEYS.fixtures, STATE.fixtures);
+  const ok = await apiAdd(KEYS.fixtures, fixture);
   if(ok){ 
     showToast('Fixture booked successfully!'); 
     e.target.reset(); 
@@ -782,9 +805,10 @@ document.getElementById('chatForm').addEventListener('submit', async (e)=>{
   const name = document.getElementById('chatName').value.trim();
   const text = document.getElementById('chatMsg').value.trim();
   if(!text) return;
-  STATE.chat.push({ id:uid(), name, text, created:Date.now() });
+  const msg = { id:uid(), name, text, created:Date.now() };
+  STATE.chat.push(msg);
   if(STATE.chat.length > 150) STATE.chat = STATE.chat.slice(-150);
-  const ok = storageSet(KEYS.chat, STATE.chat);
+  const ok = await apiAdd(KEYS.chat, msg);
   if(ok){ document.getElementById('chatMsg').value=''; renderChat(); }
 });
 
@@ -837,7 +861,7 @@ function renderGallery(){
       if(post){
         post.comments = post.comments || [];
         post.comments.push({ id:uid(), name, text, created:Date.now() });
-        const ok = storageSet(KEYS.gallery, STATE.gallery);
+        const ok = await apiUpdate(KEYS.gallery, postId, { comments: post.comments });
         if(ok) renderGallery();
       }
     });
@@ -856,7 +880,7 @@ document.getElementById('galleryForm').addEventListener('submit', async (e)=>{
     created: Date.now()
   };
   STATE.gallery.push(post);
-  const ok = storageSet(KEYS.gallery, STATE.gallery);
+  const ok = await apiAdd(KEYS.gallery, post);
   if(ok){
     showToast('Posted to the gallery!');
     e.target.reset();
@@ -927,7 +951,7 @@ document.getElementById('donateForm').addEventListener('submit', async (e)=>{
     created: Date.now()
   };
   STATE.donations.push(donation);
-  const ok = storageSet(KEYS.donations, STATE.donations);
+  const ok = await apiAdd(KEYS.donations, donation);
   if(ok){
     showToast('Thank you! Your pledge has been logged.');
     e.target.reset();
@@ -941,11 +965,15 @@ document.getElementById('donateForm').addEventListener('submit', async (e)=>{
    INIT + LIVE POLLING
    ============================================================ */
 async function loadAll(){
-  STATE.teams = storageGet(KEYS.teams) || [];
-  STATE.fixtures = storageGet(KEYS.fixtures) || [];
-  STATE.chat = storageGet(KEYS.chat) || [];
-  STATE.gallery = storageGet(KEYS.gallery) || [];
-  STATE.donations = storageGet(KEYS.donations) || [];
+  const [teams, fixtures, chat, gallery, donations] = await Promise.all([
+    apiGet(KEYS.teams), apiGet(KEYS.fixtures), apiGet(KEYS.chat),
+    apiGet(KEYS.gallery), apiGet(KEYS.donations)
+  ]);
+  STATE.teams = teams || [];
+  STATE.fixtures = fixtures || [];
+  STATE.chat = chat || [];
+  STATE.gallery = gallery || [];
+  STATE.donations = donations || [];
 
   renderTeams(); 
   renderFixtures(); 
@@ -957,11 +985,10 @@ async function loadAll(){
 loadAll();
 
 /* Auto-refresh chat & teams every 6 seconds */
-setInterval(()=>{
+setInterval(async ()=>{
   if(document.visibilityState !== 'visible') return;
-  const chat = storageGet(KEYS.chat);
-  const teams = storageGet(KEYS.teams);
-  if(chat){ STATE.chat = chat; renderChat(); }
+  const [chat, teams] = await Promise.all([apiGet(KEYS.chat), apiGet(KEYS.teams)]);
+  if(chat && chat.length !== STATE.chat.length){ STATE.chat = chat; renderChat(); }
   if(teams && teams.length !== STATE.teams.length){ STATE.teams = teams; renderTeams(); refreshStats(); }
 }, 6000);
 </script>
