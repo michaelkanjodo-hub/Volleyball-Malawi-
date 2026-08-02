@@ -532,7 +532,9 @@ function showToast(msg){
 }
 
 /* ---------- API helpers ---------- */
-const API_BASE = window.API_BASE || '';
+const API_BASE = window.API_BASE ||
+  (location.protocol === 'file:' || location.hostname.endsWith('github.io') || location.hostname.endsWith('is-a.dev')
+    ? 'https://volleyball-malawi.onrender.com' : '');
 async function apiGet(col){
   try {
     const res = await fetch(`${API_BASE}/api/${col}`);
