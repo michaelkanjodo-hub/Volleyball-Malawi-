@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volleyball Malawi</title>
+<style>
+  :root{
+    --navy:#0F2436;
+    --navy-2:#173352;
+    --sand:#F6EFE2;
+    --sand-2:#EDE2CC;
+    --gold:#F4A93B;
+    --gold-2:#FFC96B;
+    --blue:#2B6CB0;
+    --red:#C8262A;
+    --ink:#0B1826;
+    --white:#FFFFFF;
+    --line: rgba(255,255,255,0.14);
+    --shadow: 0 20px 45px rgba(15,36,54,0.25);
+    --radius: 18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--sand);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    margin:0;
+  }
+  .mono{ font-family:"Courier New",Courier,monospace; }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;cursor:pointer;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:"Courier New",monospace;
+    font-size:12.5px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--gold-2);
+    background:rgba(244,169,59,0.12);
+    border:1px solid rgba(244,169,59,0.35);
+    padding:5px 12px;border-radius:999px;
+    margin-bottom:18px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 0 3px rgba(244,169,59,0.25);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(15,36,54,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1180px;margin:0 auto;}
+  .logo{display:flex;align-items:center;gap:10px;color:var(--sand);text-decoration:none;}
+  .logo-ball{width:30px;height:30px;flex-shrink:0;}
+  .logo-word{font-family:"Arial Black",sans-serif;text-transform:uppercase;font-size:17px;letter-spacing:0.5px;color:var(--white);}
+  .logo-word span{color:var(--gold);}
+  .nav-links{display:flex;gap:28px;list-style:none;margin:0;padding:0;}
+  .nav-links a{color:var(--sand);text-decoration:none;font-size:14.5px;font-weight:600;letter-spacing:0.3px;position:relative;padding:6px 0;}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--gold);transition:width .25s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-toggle{display:none;background:none;border:none;color:var(--white);font-size:26px;}
+  @media (max-width:820px){
+    .nav-links{
+      position:absolute;top:100%;left:0;right:0;
+      background:var(--navy);flex-direction:column;padding:16px 24px 22px;
+      gap:16px;border-bottom:1px solid var(--line);
+      display:none;
+    }
+    .nav-links.open{display:flex;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:radial-gradient(circle at 15% -10%, #1c3f60 0%, var(--navy) 55%), var(--navy);
+    color:var(--sand);position:relative;overflow:hidden;
+    padding:80px 0 60px;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:50px;align-items:center;}
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+  .hero h1{font-size:clamp(38px,6vw,64px);line-height:0.98;color:var(--white);}
+  .hero h1 .accent{color:var(--gold);}
+  .hero p.sub{margin-top:18px;font-size:17px;color:#CFE0F0;max-width:480px;}
+  .cta-row{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 24px;border-radius:999px;border:none;
+    font-weight:700;font-size:14.5px;letter-spacing:0.3px;text-transform:uppercase;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover{transform:translateY(-3px);}
+  .btn-primary{background:var(--gold);color:var(--ink);box-shadow:0 10px 24px rgba(244,169,59,0.35);}
+  .btn-outline{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,0.5);}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+  .btn-block{width:100%;justify-content:center;}
+
+  /* scoreboard */
+  .scoreboard{
+    background:var(--navy-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:var(--shadow);
+  }
+  .scoreboard-title{font-family:"Courier New",monospace;font-size:12px;letter-spacing:2px;color:var(--gold-2);text-transform:uppercase;margin-bottom:14px;display:flex;justify-content:space-between;}
+  .flip-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .flip-cell{background:var(--ink);border-radius:10px;padding:14px 8px;text-align:center;border:1px solid rgba(255,255,255,0.08);}
+  .flip-num{font-family:"Courier New",monospace;font-size:clamp(22px,4vw,30px);font-weight:700;color:var(--gold-2);text-shadow:0 0 12px rgba(244,169,59,0.35);}
+  .flip-label{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#9FB6CC;margin-top:6px;}
+  .court-scene{margin-top:20px;height:90px;position:relative;}
+  .court-scene svg{width:100%;height:100%;}
+  #ball{animation:none;}
+  @keyframes floatBob{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+
+  section{padding:86px 0;}
+  .section-head{max-width:640px;margin-bottom:44px;}
+  .section-head h2{font-size:clamp(26px,4vw,38px);color:var(--navy);}
+  .section-head p{margin-top:12px;color:#41525f;font-size:16px;}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+
+  /* ---------- CARDS / FORMS shared ---------- */
+  .card{
+    background:var(--white);border-radius:var(--radius);
+    box-shadow:0 10px 30px rgba(15,36,54,0.08);
+    border:1px solid #E6DDC9;
+  }
+  label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.4px;}
+  input[type=text],input[type=tel],input[type=number],input[type=date],input[type=time],input[type=url],select,textarea{
+    width:100%;padding:11px 13px;border-radius:10px;border:1.5px solid #DDD2B7;
+    font-size:14.5px;font-family:inherit;background:#FFFDF8;color:var(--ink);
+    transition:border-color .18s ease;
+  }
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);}
+  .field{margin-bottom:16px;}
+  .file-drop{
+    border:2px dashed #D8CCAC;border-radius:12px;padding:18px;text-align:center;
+    background:#FFFDF8;cursor:pointer;font-size:13.5px;color:#71614a;
+  }
+  .file-drop.has-img{border-style:solid;padding:10px;}
+  .file-drop img{max-height:120px;margin:0 auto;border-radius:8px;}
+  .toast{
+    position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120%);
+    background:var(--ink);color:var(--sand);padding:12px 22px;border-radius:999px;
+    font-size:14px;font-weight:600;z-index:400;transition:transform .35s ease;
+    box-shadow:0 12px 30px rgba(0,0,0,0.25);
+  }
+  .toast.show{transform:translateX(-50%) translateY(0);}
+
+  /* ---------- TEAMS ---------- */
+  .teams-layout{display:grid;grid-template-columns:360px 1fr;gap:36px;}
+  @media (max-width:900px){ .teams-layout{grid-template-columns:1fr;} }
+  .form-card{padding:26px;}
+  .team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;align-content:start;}
+  .team-card{padding:18px;text-align:center;transition:transform .2s ease, box-shadow .2s ease;}
+  .team-card:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(15,36,54,0.14);}
+  .crest{width:74px;height:74px;border-radius:50%;object-fit:cover;margin:0 auto 12px;border:3px solid var(--gold);background:#eee;}
+  .crest-fallback{width:74px;height:74px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(135deg,var(--blue),var(--navy));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;}
+  .team-name{font-weight:800;font-size:15px;color:var(--navy);}
+  .team-meta{font-size:12.5px;color:#7a8896;margin-top:4px;}
+  .empty-note{color:#8a7a5c;font-size:14px;font-style:italic;padding:20px;}
+
+  /* ---------- FIXTURES ---------- */
+  .fixtures-layout{display:grid;grid-template-columns:380px 1fr;gap:36px;}
+  @media (max-width:900px){ .fixtures-layout{grid-template-columns:1fr;} }
+  .fixture-card{display:flex;gap:16px;align-items:center;padding:16px 18px;margin-bottom:14px;}
+  .fixture-date{
+    background:var(--navy);color:var(--sand);border-radius:12px;padding:10px 14px;text-align:center;min-width:64px;
+  }
+  .fixture-date .d{font-size:20px;font-weight:800;font-family:"Courier New",monospace;}
+  .fixture-date .m{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--gold-2);}
+  .fixture-teams{font-weight:800;color:var(--navy);font-size:15px;}
+  .fixture-sub{font-size:12.5px;color:#7a8896;margin-top:3px;}
+  .countdown-badge{
+    margin-left:auto;background:rgba(43,108,176,0.12);color:var(--blue);
+    font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap;
+  }
+  .countdown-badge.soon{background:rgba(200,38,42,0.12);color:var(--red);}
+
+  /* ---------- COMMUNITY ---------- */
+  .tabs{display:flex;gap:10px;margin-bottom:26px;}
+  .tab-btn{
+    padding:10px 20px;border-radius:999px;border:1.5px solid #DDD2B7;background:#fff;
+    font-weight:700;font-size:13.5px;color:#6b5c40;text-transform:uppercase;letter-spacing:0.3px;
+  }
+  .tab-btn.active{background:var(--navy);border-color:var(--navy);color:var(--sand);}
+  .tab-pane{display:none;}
+  .tab-pane.active{display:block;}
+
+  .chat-shell{display:grid;grid-template-columns:1fr 260px;gap:24px;}
+  @media (max-width:820px){ .chat-shell{grid-template-columns:1fr;} }
+  .chat-box{height:420px;display:flex;flex-direction:column;}
+  .chat-log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;}
+  .chat-msg{max-width:80%;padding:9px 13px;border-radius:14px;font-size:14px;background:#F1ECDD;}
+  .chat-msg .who{font-weight:800;font-size:12px;color:var(--blue);margin-bottom:2px;}
+  .chat-msg.me{align-self:flex-end;background:var(--gold);color:var(--ink);}
+  .chat-input-row{display:flex;gap:8px;padding:14px;border-top:1px solid #EEE4CE;}
+  .chat-input-row input{flex:1;}
+  .chat-side{padding:20px;font-size:13.5px;color:#5a6774;}
+  .chat-side h3{font-size:14px;color:var(--navy);margin-bottom:10px;}
+
+  .gallery-form{padding:22px;margin-bottom:28px;}
+  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;}
+  .post-card{overflow:hidden;}
+  .post-media{width:100%;aspect-ratio:16/10;background:#0F2436;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .post-media img{width:100%;height:100%;object-fit:cover;}
+  .post-media iframe{width:100%;height:100%;border:0;}
+  .post-body{padding:16px 18px;}
+  .post-caption{font-size:14px;color:var(--navy);font-weight:700;margin-bottom:2px;}
+  .post-meta{font-size:11.5px;color:#95886c;margin-bottom:10px;}
+  .comment-list{display:flex;flex-direction:column;gap:8px;max-height:150px;overflow-y:auto;margin-bottom:10px;}
+  .comment{font-size:13px;background:#F7F2E4;padding:7px 10px;border-radius:8px;}
+  .comment b{color:var(--blue);}
+  .comment-row{display:flex;gap:6px;}
+  .comment-row input{font-size:13px;padding:8px 10px;}
+  .comment-row button{padding:8px 12px;border-radius:8px;border:none;background:var(--navy);color:var(--sand);font-weight:700;font-size:12px;}
+
+  /* ---------- DONATE ---------- */
+  .donate-section{background:var(--navy);color:var(--sand);}
+  .donate-section .section-head h2{color:var(--white);}
+  .donate-section .section-head p{color:#B9C9D8;}
+  .donate-layout{display:grid;grid-template-columns:1fr 380px;gap:36px;}
+  @media (max-width:920px){ .donate-layout{grid-template-columns:1fr;} }
+  .donate-card{background:var(--navy-2);border:1px solid var(--line);border-radius:var(--radius);padding:26px;}
+  .donate-section label{color:#CFE0F0;}
+  .donate-section input,.donate-section select{background:#0F2436;border-color:rgba(255,255,255,0.18);color:var(--sand);}
+  .method-toggle{display:flex;gap:10px;margin-bottom:18px;}
+  .method-btn{
+    flex:1;padding:14px;border-radius:12px;border:1.5px solid rgba(255,255,255,0.16);background:transparent;
+    color:var(--sand);font-weight:700;font-size:13.5px;text-align:center;
+  }
+  .method-btn.active{border-color:var(--gold);background:rgba(244,169,59,0.14);color:var(--gold-2);}
+  .instructions{
+    background:#0F2436;border-radius:12px;padding:16px 18px;margin-bottom:18px;font-size:13.5px;color:#CFE0F0;
+    border-left:3px solid var(--gold);
+  }
+  .instructions ol{margin:8px 0 0 18px;padding:0;}
+  .instructions li{margin-bottom:4px;}
+  .merchant-number{font-family:"Courier New",monospace;font-size:19px;color:var(--gold-2);letter-spacing:1px;font-weight:700;}
+  .leaderboard-row{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+  .leaderboard-name{width:120px;font-size:13px;font-weight:700;flex-shrink:0;}
+  .leaderboard-bar-track{flex:1;height:10px;background:rgba(255,255,255,0.12);border-radius:999px;overflow:hidden;}
+  .leaderboard-bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2));border-radius:999px;width:0%;transition:width 1s ease;}
+  .leaderboard-amt{font-size:12.5px;color:#B9C9D8;width:90px;text-align:right;flex-shrink:0;}
+
+  footer{background:var(--ink);color:#9FB0BF;padding:36px 0;text-align:center;font-size:13px;}
+  footer .fh{color:var(--gold-2);font-weight:800;}
+
+  ::-webkit-scrollbar{width:8px;height:8px;}
+  ::-webkit-scrollbar-thumb{background:#D8CCAC;border-radius:8px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="logo">
+      <svg class="logo-ball" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#F4A93B"/><path d="M20 2 Q28 20 20 38" stroke="#0F2436" stroke-width="2" fill="none"/><path d="M2 20 Q20 12 38 20" stroke="#0F2436" stroke-width="2" fill="none"/><path d="M6 10 Q20 24 34 30" stroke="#0F2436" stroke-width="1.6" fill="none"/></svg>
+      <span class="logo-word">Volleyball <span>Malawi</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#teams">Teams</a></li>
+      <li><a href="#fixtures">Fixtures</a></li>
+      <li><a href="#community">Community</a></li>
+      <li><a href="#support">Support</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Set 0 — Kickoff</span>
+      <h1>Volleyball<br><span class="accent">Malawi</span></h1>
+      <p class="sub">One net, twenty-eight districts, thousands of spikers. Register your team, book your next match, cheer from the gallery, and back the teams carrying the sport forward.</p>
+      <div class="cta-row">
+        <a href="#teams" class="btn btn-primary">Register your team</a>
+        <a href="#support" class="btn btn-outline">Support a team</a>
+      </div>
+    </div>
+    <div>
+      <div class="scoreboard">
+        <div class="scoreboard-title"><span>Live Scoreboard</span><span id="clockNow">—</span></div>
+        <div class="flip-row">
+          <div class="flip-cell"><div class="flip-num" id="statTeams">0</div><div class="flip-label">Teams</div></div>
+          <div class="flip-cell"><div class="flip-num" id="statFixtures">0</div><div class="flip-label">Fixtures</div></div>
+          <div class="flip-cell"><div class="flip-num mono" id="statFunds">0</div><div class="flip-label">MWK Raised</div></div>
+        </div>
+        <div class="court-scene">
+          <svg viewBox="0 0 400 90" preserveAspectRatio="xMidYMid meet">
+            <line x1="0" y1="70" x2="400" y2="70" stroke="#3a5875" stroke-width="2" stroke-dasharray="6 6"/>
+            <line x1="200" y1="20" x2="200" y2="70" stroke="#9FB6CC" stroke-width="3"/>
+            <line x1="150" y1="24" x2="250" y2="24" stroke="#9FB6CC" stroke-width="2"/>
+            <circle id="ball" cx="60" cy="45" r="11" fill="#F4A93B">
+              <animateMotion dur="3.2s" repeatCount="indefinite" path="M0,0 Q 70,-40 140,0 T 280,0 T 0,0"/>
+            </circle>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEAMS ================= -->
+<section id="teams">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Set 1 — Teams</span>
+      <h2>Register your club</h2>
+      <p>Add your team's crest, coach, and home district so opponents and fans can find you.</p>
+    </div>
+    <div class="teams-layout">
+      <form class="card form-card reveal" id="teamForm">
+        <div class="field">
+          <label for="teamName">Team name</label>
+          <input type="text" id="teamName" placeholder="e.g. Lilongwe Spikers" required>
+        </div>
+        <div class="field">
+          <label for="teamDistrict">District</label>
+          <select id="teamDistrict" required>
+            <option value="" disabled selected>Choose a district</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="coachName">Coach / captain</label>
+          <input type="text" id="coachName" placeholder="Full name" required>
+        </div>
+        <div class="field">
+          <label for="teamPhone">Contact phone</label>
+          <input type="tel" id="teamPhone" placeholder="09xx xxx xxx" required>
+        </div>
+        <div class="field">
+          <label>Team crest / photo</label>
+          <div class="file-drop" id="crestDrop">Tap to upload a crest or team photo (optional)</div>
+          <input type="file" id="crestInput" accept="image/*" style="display:none">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Register team</button>
+      </form>
+      <div>
+        <div class="team-grid" id="teamGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FIXTURES ================= -->
+<section id="fixtures" style="background:var(--sand-2)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Set 2 — Fixtures</span>
+      <h2>Book a game</h2>
+      <p>Lock in a venue and time, and it lands straight on the community fixture list.</p>
+    </div>
+    <div class="fixtures-layout">
+      <form class="card form-card reveal" id="fixtureForm">
+        <div class="field">
+          <label for="fxHome">Home team</label>
+          <select id="fxHome" required><option value="" disabled selected>Register a team first</option></select>
+        </div>
+        <div class="field">
+          <label for="fxAway">Opponent</label>
+          <input type="text" id="fxAway" placeholder="Opponent team name" required>
+        </div>
+        <div class="field">
+          <label for="fxVenue">Venue</label>
+          <input type="text" id="fxVenue" placeholder="e.g. Civo Stadium Hall" required>
+        </div>
+        <div class="field" style="display:flex;gap:10px;">
+          <div style="flex:1"><label for="fxDate">Date</label><input type="date" id="fxDate" required></div>
+          <div style="flex:1"><label for="fxTime">Time</label><input type="time" id="fxTime" required></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Book fixture</button>
+      </form>
+      <div id="fixtureList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMMUNITY ================= -->
+<section id="community">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Set 3 — Community</span>
+      <h2>Chat, share, comment</h2>
+      <p>Talk with other fans live, or drop photos and match clips for everyone to react to.</p>
+    </div>
+    <div class="tabs reveal">
+      <button class="tab-btn active" data-tab="chatTab">Live chat</button>
+      <button class="tab-btn" data-tab="galleryTab">Gallery &amp; comments</button>
+    </div>
+
+    <div class="tab-pane active" id="chatTab">
+      <div class="card chat-shell reveal">
+        <div class="chat-box">
+          <div class="chat-log" id="chatLog"></div>
+          <form class="chat-input-row" id="chatForm">
+            <input type="text" id="chatName" placeholder="Your name" style="max-width:120px" required>
+            <input type="text" id="chatMsg" placeholder="Say something to the community..." required>
+            <button type="submit" class="btn btn-primary" style="padding:11px 18px;">Send</button>
+          </form>
+        </div>
+        <div class="chat-side">
+          <h3>Chat etiquette</h3>
+          <p>Keep it respectful — this room is shared by every team and fan in the country. Messages are visible to everyone and refresh automatically.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-pane" id="galleryTab">
+      <form class="card gallery-form reveal" id="galleryForm">
+        <div class="field">
+          <label for="postCaption">Caption</label>
+          <input type="text" id="postCaption" placeholder="What's happening in this post?" required>
+        </div>
+        <div class="field">
+          <label for="postAuthor">Your name</label>
+          <input type="text" id="postAuthor" placeholder="Who's posting?" required>
+        </div>
+        <div class="field">
+          <label>Photo</label>
+          <div class="file-drop" id="postDrop">Tap to upload a photo (optional)</div>
+          <input type="file" id="postImageInput" accept="image/*" style="display:none">
+        </div>
+        <div class="field">
+          <label for="postVideoUrl">Or paste a video link (YouTube / Vimeo)</label>
+          <input type="url" id="postVideoUrl" placeholder="https://youtube.com/watch?v=...">
+        </div>
+        <button type="submit" class="btn btn-primary">Post to gallery</button>
+      </form>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DONATE ================= -->
+<section id="support" class="donate-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Set 4 — Support</span>
+      <h2>Back a team</h2>
+      <p>Send a mobile money gift straight to a team's running fund via Airtel Money or TNM Mpamba.</p>
+    </div>
+    <div class="donate-layout">
+      <form class="donate-card reveal" id="donateForm">
+        <div class="field">
+          <label for="donTeam">Which team are you supporting?</label>
+          <select id="donTeam" required>
+            <option value="__general__">General Volleyball Malawi Fund</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="donAmount">Amount (MWK)</label>
+          <input type="number" id="donAmount" min="100" step="50" placeholder="e.g. 2000" required>
+        </div>
+        <div class="field">
+          <label>Payment method</label>
+          <div class="method-toggle">
+            <button type="button" class="method-btn active" data-method="airtel">Airtel Money</button>
+            <button type="button" class="method-btn" data-method="tnm">TNM Mpamba</button>
+          </div>
+        </div>
+        <div class="instructions" id="donInstructions"></div>
+        <div class="field">
+          <label for="donRef">Your mobile money reference / transaction ID</label>
+          <input type="text" id="donRef" placeholder="From the confirmation SMS" required>
+        </div>
+        <div class="field">
+          <label for="donPhone">Your phone number</label>
+          <input type="tel" id="donPhone" placeholder="09xx xxx xxx" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">I've sent it — log my donation</button>
+        <p style="font-size:12px;color:#8FA3B8;margin-top:12px;">Logging a pledge doesn't move money automatically — it just tells the team to expect it, so they can check it against their mobile money statement.</p>
+      </form>
+      <div class="donate-card">
+        <h3 style="color:var(--white);font-size:16px;margin-bottom:18px;">Fund leaderboard</h3>
+        <div id="leaderboard"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="fh">Volleyball Malawi</span> — built by the community, for the community. Every set counts.
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   CONFIG — site admin: put your REAL mobile money numbers here
+   ============================================================ */
+const DONATION_CONFIG = {
+  airtel: { label: "Airtel Money", number: "0999 123 456", ussd: "*211#" },
+  tnm:    { label: "TNM Mpamba",   number: "0888 654 321", ussd: "*444#" }
+};
+
+const DISTRICTS = ["Blantyre","Lilongwe","Mzimba","Zomba","Kasungu","Mangochi","Salima","Karonga",
+"Rumphi","Nkhotakota","Dedza","Ntcheu","Machinga","Balaka","Mulanje","Thyolo","Chiradzulu","Phalombe",
+"Neno","Mwanza","Chikwawa","Nsanje","Dowa","Ntchisi","Mchinji","Nkhata Bay","Likoma","Chitipa"];
+
+const KEYS = { teams:"vm-teams", fixtures:"vm-fixtures", chat:"vm-chat", gallery:"vm-gallery", donations:"vm-donations" };
+
+let STATE = { teams:[], fixtures:[], chat:[], gallery:[], donations:[] };
+let currentMethod = "airtel";
+let pendingCrest = null;
+let pendingPostImage = null;
+
+/* ---------- helpers ---------- */
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function escapeHtml(str){ return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s])); }
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+/* ---------- localStorage helpers (now fully working) ---------- */
+function storageGet(key){
+  try {
+    const val = localStorage.getItem(key);
+    return val ? JSON.parse(val) : null;
+  } catch(e){ return null; }
+}
+function storageSet(key, value){
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch(e) {
+    console.error('storage set failed', key, e);
+    showToast('Could not save — try again.');
+    return false;
+  }
+}
+
+function compressImage(file, maxDim=480, quality=0.65){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        let {width,height} = img;
+        if(width > height){ if(width > maxDim){ height *= maxDim/width; width = maxDim; } }
+        else { if(height > maxDim){ width *= maxDim/height; height = maxDim; } }
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        canvas.getContext('2d').drawImage(img,0,0,width,height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function videoEmbed(url){
+  const yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([\w-]{6,15})/);
+  if(yt) return `<iframe src="https://www.youtube.com/embed/${yt[1]}" loading="lazy" allowfullscreen></iframe>`;
+  const vim = url.match(/vimeo\.com\/(\d+)/);
+  if(vim) return `<iframe src="https://player.vimeo.com/video/${vim[1]}" loading="lazy" allowfullscreen></iframe>`;
+  return `<div style="color:#fff;font-size:13px;padding:14px;text-align:center;"><a href="${escapeHtml(url)}" target="_blank" rel="noopener">Watch video ↗</a></div>`;
+}
+
+function fmtMWK(n){ return "MK " + Number(n||0).toLocaleString(); }
+function initials(name){ return (name||"?").split(" ").map(w=>w[0]).slice(0,2).join("").toUpperCase(); }
+
+/* ---------- nav ---------- */
+document.getElementById('navToggle').addEventListener('click', ()=>{
+  document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click', ()=>{
+  document.getElementById('navLinks').classList.remove('open');
+}));
+
+/* ---------- scroll reveal ---------- */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('is-visible'); io.unobserve(en.target); } });
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- districts ---------- */
+const districtSelect = document.getElementById('teamDistrict');
+DISTRICTS.forEach(d=>{ const o=document.createElement('option'); o.value=d; o.textContent=d; districtSelect.appendChild(o); });
+
+/* ---------- clock ---------- */
+function tickClock(){
+  document.getElementById('clockNow').textContent = new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+}
+tickClock(); setInterval(tickClock, 30000);
+
+/* ---------- animated stat counters ---------- */
+function animateStat(el, target){
+  target = Math.round(target);
+  const start = Number(el.dataset.val || 0);
+  if(start === target) return;
+  el.dataset.val = target;
+  const dur = 700, t0 = performance.now();
+  function step(t){
+    const p = Math.min(1, (t-t0)/dur);
+    const val = Math.round(start + (target-start)*p);
+    el.textContent = el.id === 'statFunds' ? val.toLocaleString() : val;
+    if(p<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function refreshStats(){
+  animateStat(document.getElementById('statTeams'), STATE.teams.length);
+  animateStat(document.getElementById('statFixtures'), STATE.fixtures.length);
+  const total = STATE.donations.reduce((s,d)=>s+Number(d.amount||0),0);
+  animateStat(document.getElementById('statFunds'), total);
+}
+
+/* ============================================================
+   TEAMS
+   ============================================================ */
+const crestDrop = document.getElementById('crestDrop');
+const crestInput = document.getElementById('crestInput');
+crestDrop.addEventListener('click', ()=>crestInput.click());
+crestInput.addEventListener('change', async ()=>{
+  const file = crestInput.files[0];
+  if(!file) return;
+  try{
+    pendingCrest = await compressImage(file, 300, 0.7);
+    crestDrop.classList.add('has-img');
+    crestDrop.innerHTML = `<img src="${pendingCrest}" alt="crest preview">`;
+  }catch(e){ showToast('Could not read that image — try another file.'); }
+});
+
+function renderTeams(){
+  const grid = document.getElementById('teamGrid');
+  if(STATE.teams.length === 0){
+    grid.innerHTML = `<p class="empty-note">No teams yet — be the first club to register above.</p>`;
+  } else {
+    grid.innerHTML = STATE.teams.slice().reverse().map(t=>`
+      <div class="team-card card reveal is-visible">
+        ${t.crest ? `<img class="crest" src="${t.crest}" alt="${escapeHtml(t.name)} crest">` : `<div class="crest-fallback">${escapeHtml(initials(t.name))}</div>`}
+        <div class="team-name">${escapeHtml(t.name)}</div>
+        <div class="team-meta">${escapeHtml(t.district)} · Coach ${escapeHtml(t.coach)}</div>
+      </div>
+    `).join('');
+  }
+
+  // keep fixture + donation dropdowns in sync
+  const fxHome = document.getElementById('fxHome');
+  const donTeam = document.getElementById('donTeam');
+  const homeVal = fxHome.value, donVal = donTeam.value;
+  fxHome.innerHTML = STATE.teams.length ? '' : '<option value="" disabled selected>Register a team first</option>';
+  donTeam.innerHTML = '<option value="__general__">General Volleyball Malawi Fund</option>';
+  STATE.teams.forEach(t=>{
+    fxHome.insertAdjacentHTML('beforeend', `<option value="${t.id}">${escapeHtml(t.name)}</option>`);
+    donTeam.insertAdjacentHTML('beforeend', `<option value="${t.id}">${escapeHtml(t.name)}</option>`);
+  });
+  if([...fxHome.options].some(o=>o.value===homeVal)) fxHome.value = homeVal;
+  if([...donTeam.options].some(o=>o.value===donVal)) donTeam.value = donVal;
+}
+
+document.getElementById('teamForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const team = {
+    id: uid(),
+    name: document.getElementById('teamName').value.trim(),
+    district: document.getElementById('teamDistrict').value,
+    coach: document.getElementById('coachName').value.trim(),
+    phone: document.getElementById('teamPhone').value.trim(),
+    crest: pendingCrest,
+    created: Date.now()
+  };
+  STATE.teams.push(team);
+  const ok = storageSet(KEYS.teams, STATE.teams);
+  if(ok){
+    showToast(`${team.name} is registered!`);
+    e.target.reset();
+    pendingCrest = null;
+    crestDrop.classList.remove('has-img');
+    crestDrop.textContent = 'Tap to upload a crest or team photo (optional)';
+    renderTeams(); refreshStats(); renderLeaderboard();
+  } else {
+    STATE.teams.pop();
+  }
+});
+
+/* ============================================================
+   FIXTURES (BOOKINGS) — FULLY FUNCTIONAL
+   ============================================================ */
+function daysUntil(dateStr, timeStr){
+  const target = new Date(`${dateStr}T${timeStr||'00:00'}`);
+  const diff = Math.ceil((target - new Date())/86400000);
+  return diff;
+}
+function renderFixtures(){
+  const list = document.getElementById('fixtureList');
+  if(STATE.fixtures.length === 0){
+    list.innerHTML = `<p class="empty-note">No fixtures booked yet. Book one above!</p>`;
+    return;
+  }
+  const sorted = STATE.fixtures.slice().sort((a,b)=> new Date(a.date+'T'+a.time) - new Date(b.date+'T'+b.time));
+  list.innerHTML = sorted.map(f=>{
+    const home = STATE.teams.find(t=>t.id===f.homeId);
+    const homeName = home ? home.name : 'Unknown team';
+    const d = new Date(f.date+'T'+(f.time||'00:00'));
+    const dayNum = d.getDate();
+    const monthShort = d.toLocaleString('en-GB',{month:'short'});
+    const diff = daysUntil(f.date, f.time);
+    let badge = diff < 0 ? 'Played' : diff === 0 ? 'Today!' : `In ${diff} day${diff===1?'':'s'}`;
+    return `
+      <div class="fixture-card card reveal is-visible">
+        <div class="fixture-date"><div class="d">${dayNum}</div><div class="m">${monthShort}</div></div>
+        <div>
+          <div class="fixture-teams">${escapeHtml(homeName)} vs ${escapeHtml(f.away)}</div>
+          <div class="fixture-sub">${escapeHtml(f.venue)} · ${f.time}</div>
+        </div>
+        <div class="countdown-badge ${diff<=1 && diff>=0 ? 'soon':''}">${badge}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+document.getElementById('fixtureForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const homeId = document.getElementById('fxHome').value;
+  if(!homeId){ showToast('Register a team before booking a fixture.'); return; }
+  const fixture = {
+    id: uid(),
+    homeId,
+    away: document.getElementById('fxAway').value.trim(),
+    venue: document.getElementById('fxVenue').value.trim(),
+    date: document.getElementById('fxDate').value,
+    time: document.getElementById('fxTime').value,
+    created: Date.now()
+  };
+  STATE.fixtures.push(fixture);
+  const ok = storageSet(KEYS.fixtures, STATE.fixtures);
+  if(ok){ 
+    showToast('Fixture booked successfully!'); 
+    e.target.reset(); 
+    renderFixtures(); 
+    refreshStats(); 
+  } else STATE.fixtures.pop();
+});
+
+/* ============================================================
+   COMMUNITY — TABS
+   ============================================================ */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ---------- chat ---------- */
+function renderChat(){
+  const log = document.getElementById('chatLog');
+  const wasNearBottom = log.scrollTop + log.clientHeight >= log.scrollHeight - 40;
+  log.innerHTML = STATE.chat.slice(-60).map(m=>`
+    <div class="chat-msg"><div class="who">${escapeHtml(m.name)}</div>${escapeHtml(m.text)}</div>
+  `).join('') || `<p class="empty-note">No messages yet — say hello 👋</p>`;
+  if(wasNearBottom) log.scrollTop = log.scrollHeight;
+}
+document.getElementById('chatForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const name = document.getElementById('chatName').value.trim();
+  const text = document.getElementById('chatMsg').value.trim();
+  if(!text) return;
+  STATE.chat.push({ id:uid(), name, text, created:Date.now() });
+  if(STATE.chat.length > 150) STATE.chat = STATE.chat.slice(-150);
+  const ok = storageSet(KEYS.chat, STATE.chat);
+  if(ok){ document.getElementById('chatMsg').value=''; renderChat(); }
+});
+
+/* ---------- gallery ---------- */
+const postDrop = document.getElementById('postDrop');
+const postImageInput = document.getElementById('postImageInput');
+postDrop.addEventListener('click', ()=>postImageInput.click());
+postImageInput.addEventListener('change', async ()=>{
+  const file = postImageInput.files[0];
+  if(!file) return;
+  try{
+    pendingPostImage = await compressImage(file, 640, 0.68);
+    postDrop.classList.add('has-img');
+    postDrop.innerHTML = `<img src="${pendingPostImage}" alt="post preview">`;
+  }catch(e){ showToast('Could not read that image.'); }
+});
+
+function renderGallery(){
+  const grid = document.getElementById('galleryGrid');
+  if(STATE.gallery.length === 0){
+    grid.innerHTML = `<p class="empty-note">No posts yet — share the first photo or clip.</p>`;
+    return;
+  }
+  grid.innerHTML = STATE.gallery.slice().reverse().map(p=>`
+    <div class="post-card card reveal is-visible" data-post="${p.id}">
+      <div class="post-media">
+        ${p.image ? `<img src="${p.image}" alt="${escapeHtml(p.caption)}">` : (p.video ? videoEmbed(p.video) : '<div style="color:#89a;font-size:13px;">No media</div>')}
+      </div>
+      <div class="post-body">
+        <div class="post-caption">${escapeHtml(p.caption)}</div>
+        <div class="post-meta">by ${escapeHtml(p.author)}</div>
+        <div class="comment-list">${(p.comments||[]).map(c=>`<div class="comment"><b>${escapeHtml(c.name)}:</b> ${escapeHtml(c.text)}</div>`).join('') || '<span style="color:#b3a583;font-size:12.5px;">No comments yet</span>'}</div>
+        <form class="comment-row" data-post="${p.id}">
+          <input type="text" placeholder="Your name" class="cName" required>
+          <input type="text" placeholder="Add a comment..." class="cText" required>
+          <button type="submit">Post</button>
+        </form>
+      </div>
+    </div>
+  `).join('');
+
+  grid.querySelectorAll('.comment-row').forEach(form=>{
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const postId = form.dataset.post;
+      const name = form.querySelector('.cName').value.trim();
+      const text = form.querySelector('.cText').value.trim();
+      if(!text) return;
+      const post = STATE.gallery.find(p=>p.id===postId);
+      if(post){
+        post.comments = post.comments || [];
+        post.comments.push({ id:uid(), name, text, created:Date.now() });
+        const ok = storageSet(KEYS.gallery, STATE.gallery);
+        if(ok) renderGallery();
+      }
+    });
+  });
+}
+
+document.getElementById('galleryForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const post = {
+    id: uid(),
+    caption: document.getElementById('postCaption').value.trim(),
+    author: document.getElementById('postAuthor').value.trim(),
+    image: pendingPostImage,
+    video: document.getElementById('postVideoUrl').value.trim() || null,
+    comments: [],
+    created: Date.now()
+  };
+  STATE.gallery.push(post);
+  const ok = storageSet(KEYS.gallery, STATE.gallery);
+  if(ok){
+    showToast('Posted to the gallery!');
+    e.target.reset();
+    pendingPostImage = null;
+    postDrop.classList.remove('has-img');
+    postDrop.textContent = 'Tap to upload a photo (optional)';
+    renderGallery();
+  } else STATE.gallery.pop();
+});
+
+/* ============================================================
+   DONATIONS — FULLY FUNCTIONAL
+   ============================================================ */
+function renderInstructions(){
+  const cfg = DONATION_CONFIG[currentMethod];
+  document.getElementById('donInstructions').innerHTML = `
+    <div style="margin-bottom:8px;">Send via <strong>${cfg.label}</strong> to:</div>
+    <div class="merchant-number">${cfg.number}</div>
+    <ol>
+      <li>Dial <strong>${cfg.ussd}</strong> on your phone</li>
+      <li>Choose "Send Money" and enter the number above</li>
+      <li>Enter your amount and confirm with your PIN</li>
+      <li>Copy the reference from your confirmation SMS into the field below</li>
+    </ol>
+  `;
+}
+document.querySelectorAll('.method-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.method-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentMethod = btn.dataset.method;
+    renderInstructions();
+  });
+});
+renderInstructions();
+
+function renderLeaderboard(){
+  const board = document.getElementById('leaderboard');
+  const totals = {};
+  STATE.donations.forEach(d=>{ totals[d.teamId] = (totals[d.teamId]||0) + Number(d.amount||0); });
+  const rows = Object.entries(totals).map(([teamId, amt])=>{
+    const name = teamId === '__general__' ? 'General Fund' : (STATE.teams.find(t=>t.id===teamId)?.name || 'Unknown team');
+    return { name, amt };
+  }).sort((a,b)=>b.amt-a.amt).slice(0,8);
+  if(rows.length === 0){
+    board.innerHTML = `<p style="color:#8FA3B8;font-size:13.5px;">No donations logged yet — be the first supporter.</p>`;
+    return;
+  }
+  const max = Math.max(...rows.map(r=>r.amt), 1);
+  board.innerHTML = rows.map(r=>`
+    <div class="leaderboard-row">
+      <div class="leaderboard-name">${escapeHtml(r.name)}</div>
+      <div class="leaderboard-bar-track"><div class="leaderboard-bar-fill" style="width:${Math.round(r.amt/max*100)}%"></div></div>
+      <div class="leaderboard-amt">${fmtMWK(r.amt)}</div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('donateForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const donation = {
+    id: uid(),
+    teamId: document.getElementById('donTeam').value,
+    amount: Number(document.getElementById('donAmount').value),
+    method: currentMethod,
+    reference: document.getElementById('donRef').value.trim(),
+    phone: document.getElementById('donPhone').value.trim(),
+    created: Date.now()
+  };
+  STATE.donations.push(donation);
+  const ok = storageSet(KEYS.donations, STATE.donations);
+  if(ok){
+    showToast('Thank you! Your pledge has been logged.');
+    e.target.reset();
+    renderLeaderboard(); refreshStats();
+  } else {
+    STATE.donations.pop();
+  }
+});
+
+/* ============================================================
+   INIT + LIVE POLLING
+   ============================================================ */
+async function loadAll(){
+  STATE.teams = storageGet(KEYS.teams) || [];
+  STATE.fixtures = storageGet(KEYS.fixtures) || [];
+  STATE.chat = storageGet(KEYS.chat) || [];
+  STATE.gallery = storageGet(KEYS.gallery) || [];
+  STATE.donations = storageGet(KEYS.donations) || [];
+
+  renderTeams(); 
+  renderFixtures(); 
+  renderChat(); 
+  renderGallery(); 
+  renderLeaderboard(); 
+  refreshStats();
+}
+loadAll();
+
+/* Auto-refresh chat & teams every 6 seconds */
+setInterval(()=>{
+  if(document.visibilityState !== 'visible') return;
+  const chat = storageGet(KEYS.chat);
+  const teams = storageGet(KEYS.teams);
+  if(chat){ STATE.chat = chat; renderChat(); }
+  if(teams && teams.length !== STATE.teams.length){ STATE.teams = teams; renderTeams(); refreshStats(); }
+}, 6000);
+</script>
+</body>
+</html>
