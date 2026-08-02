@@ -13,7 +13,7 @@ npm start          # listens on http://localhost:3000
 
 Data is persisted to `server/data/db.json` (set `DATA_DIR` to override).
 The server also serves the site itself, so opening http://localhost:3000/
-serves `volleyball-malawi.html`.
+serves `index.html`.
 
 If the API is hosted on a different origin than the page (e.g. the page on
 GitHub Pages and the API on Render/Railway), set

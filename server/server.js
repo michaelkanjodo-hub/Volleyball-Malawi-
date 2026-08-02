@@ -124,7 +124,6 @@ app.get('/api/stats', (req, res) => {
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 
 // Serve the site itself from the repo root
-app.get('/', (req, res) => res.sendFile(path.join(__dirname, '..', 'volleyball-malawi.html')));
 app.use(express.static(path.join(__dirname, '..')));
 
 app.listen(PORT, () => console.log(`Volleyball Malawi API listening on :${PORT}`));
